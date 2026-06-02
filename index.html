@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroVida - Futuro Sustentável</title>
+    <style>
+        /* --- ESTILOS GERAIS (CSS) --- */
+        :root {
+            --verde-escuro: #1b4332;
+            --verde-principal: #2d6a4f;
+            --verde-claro: #52b788;
+            --verde-limao: #74c69d;
+            --branco-gelo: #f7f9f6;
+            --texto-escuro: #212529;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--branco-gelo);
+            color: var(--texto-escuro);
+            line-height: 1.6;
+        }
+
+        /* --- CABEÇALHO --- */
+        header {
+            background-color: white;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--verde-escuro);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo span {
+            color: var(--verde-claro);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--texto-escuro);
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--verde-principal);
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            border: 2px solid #e0e0e0;
+            border-radius: 20px;
+            padding: 5px 15px;
+            background: #f9f9f9;
+        }
+
+        .search-box input {
+            border: none;
+            background: none;
+            outline: none;
+            padding: 5px;
+            font-size: 14px;
+        }
+
+        .search-box button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        /* --- BANNER PRINCIPAL --- */
+        .banner {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=1600&q=80') no-repeat center center/cover;
+            height: 500px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 20px;
+        }
+
+        .banner h1 {
+            font-size: 48px;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .banner p {
+            font-size: 20px;
+            margin-bottom: 25px;
+            max-width: 600px;
+        }
+
+        .btn-banner {
+            background-color: var(--verde-claro);
+            color: white;
+            padding: 12px 30px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 30px;
+            transition: background 0.3s, transform 0.2s;
+            box-shadow: 0 4px 15px rgba(82, 183, 136, 0.4);
+        }
+
+        .btn-banner:hover {
+            background-color: var(--verde-principal);
+            transform: translateY(-2px);
+        }
+
+        /* --- SEÇÕES PRINCIPAIS (MAINS) --- */
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            color: var(--verde-escuro);
+            margin-bottom: 40px;
+            font-size: 32px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background-color: var(--verde-claro);
+            margin: 10px auto 0;
+            border-radius: 20px;
+        }
+
+        .grid-mains {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        main {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            display: flex;
+            align-items: center;
+            transition: transform 0.3s;
+        }
+
+        main:hover {
+            transform: translateY(-5px);
+        }
+
+        main:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .main-img {
+            flex: 1;
+            height: 350px;
+            overflow: hidden;
+        }
+
+        .main-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 40px;
+        }
+
+        .main-content h2 {
+            color: var(--verde-principal);
+            margin-bottom: 15px;
+            font-size: 24px;
+        }
+
+        .main-content p {
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        .btn-vendas {
+            display: inline-block;
+            background-color: var(--verde-escuro);
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .btn-vendas:hover {
+            background-color: var(--verde-claro);
+        }
+
+        /* --- SEÇÃO DO QUIZ --- */
+        .quiz-section {
+            background-color: var(--verde-escuro);
+            color: white;
+            padding: 60px 20px;
+            border-radius: 15px;
+            margin-top: 60px;
+            text-align: center;
+        }
+
+        .quiz-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 10px;
+            backdrop-filter: blur(5px);
+        }
+
+        .quiz-question {
+            font-size: 20px;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .quiz-btn {
+            background: white;
+            color: var(--verde-escuro);
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .quiz-btn:hover {
+            background-color: var(--verde-limao);
+            color: white;
+        }
+
+        #quiz-result {
+            font-size: 18px;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        /* --- RODAPÉ --- */
+        footer {
+            background-color: #112a1f;
+            color: #a3b19b;
+            text-align: center;
+            padding: 20px;
+            margin-top: 60px;
+            font-size: 14px;
+        }
+
+        /* Responsividade para celulares */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+                gap: 10px;
+            }
+            .banner h1 {
+                font-size: 32px;
+            }
+            main, main:nth-child(even) {
+                flex-direction: column;
+            }
+            .main-img {
+                width: 100%;
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-container">
+            <a href="#" class="logo">🌿 Agro<span>Vida</span></a>
+            <nav>
+                <ul>
+                    <li><a href="#home">Início</a></li>
+                    <li><a href="#producao">Produção</a></li>
+                    <li><a href="#sustentabilidade">Sustentabilidade</a></li>
+                    <li><a href="#vendas">Loja/Vendas</a></li>
+                    <li><a href="#quiz">Desafio Quiz</a></li>
+                </ul>
+            </nav>
+            <div class="search-box">
+                <input type="text" placeholder="Buscar produtos, insumos...">
+                <button onclick="buscar()">🔍</button>
+            </div>
+        </div>
+    </header>
+
+    <section class="banner" id="home">
+        <h1>Agro Forte, Futuro Sustentável</h1>
+        <p>O equilíbrio perfeito entre a alta produtividade no campo e a preservação do meio ambiente. Conheça nossas soluções e produtos ecológicos.</p>
+        <a href="#vendas" class="btn-banner">Ver Catálogo de Vendas</a>
+    </section>
+
+    <div class="container">
+        <h2 class="section-title">Pilares do Nosso Agro Sustentável</h2>
+        
+        <div class="grid-mains">
+            
+            <main id="producao">
+                <div class="main-img">
+                    <img src="https://images.unsplash.com/photo-1592417817098-8f3d6eb19675?auto=format&fit=crop&w=600&q=80" alt="Tecnologia no Campo">
+                </div>
+                <div class="main-content">
+                    <h2>01. Tecnologia de Alta Produtividade</h2>
+                    <p>Unimos biotecnologia e maquinários modernos para garantir safras recordes. Nosso foco é produzir mais em menos espaço, evitando o desmatamento e otimizando o uso do solo cultivável.</p>
+                    <a href="#vendas" class="btn-vendas">Comprar Sementes de Alta Performance</a>
+                </div>
+            </main>
+
+            <main id="sustentabilidade">
+                <div class="main-img">
+                    <img src="https://images.unsplash.com/photo-1463121859909-013e6ca564a0?auto=format&fit=crop&w=600&q=80" alt="Preservação Ambiental">
+                </div>
+                <div class="main-content">
+                    <h2>02. Preservação de Recursos Naturais</h2>
+                    <p>A agricultura do futuro protege a água e a fauna local. Implementamos sistemas de rotação de culturas e recuperação de áreas degradadas, gerando um ecossistema equilibrado.</p>
+                    <a href="#vendas" class="btn-vendas">Ver Insumos Biológicos</a>
+                </div>
+            </main>
+
+            <main id="vendas">
+                <div class="main-img">
+                    <img src="https://images.unsplash.com/photo-1595855759920-86582396756a?auto=format&fit=crop&w=600&q=80" alt="Fertilizantes Orgânicos">
+                </div>
+                <div class="main-content">
+                    <h2>03. Produtos e Fertilizantes Orgânicos</h2>
+                    <p>Potencialize sua lavoura com nossa linha exclusiva de adubos bio-sustentáveis e defensivos naturais. Reduza a química agressiva no solo e entregue um alimento mais saudável ao mercado.</p>
+                    <a href="#vendas" class="btn-vendas">Acessar Loja Virtual</a>
+                </div>
+            </main>
+
+            <main id="logistica">
+                <div class="main-img">
+                    <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=600&q=80" alt="Logística Sustentável">
+                </div>
+                <div class="main-content">
+                    <h2>04. Distribuição Inteligente e Carbono Zero</h2>
+                    <p>Nossa cadeia de vendas conta com logística rastreável e frotas de menor impacto ambiental. Garantimos que o produto chegue rápido e de forma sustentável até a sua agroindústria.</p>
+                    <a href="#vendas" class="btn-vendas">Simular Frete Sustentável</a>
+                </div>
+            </main>
+
+        </div>
+
+        <section class="quiz-section" id="quiz">
+            <h2 style="margin-bottom: 10px;">Desafio Agro Sustentável 🧠</h2>
+            <p style="margin-bottom: 30px; color: var(--verde-limao);">Teste seus conhecimentos sobre o equilíbrio entre produção e meio ambiente!</p>
+            
+            <div class="quiz-container">
+                <div id="quiz-box">
+                    <div class="quiz-question" id="question">Carregando pergunta...</div>
+                    <div class="quiz-options" id="options">
+                        </div>
+                </div>
+                <div id="quiz-result"></div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 AgroVida - Futuro Sustentável. Todos os direitos reservados.</p>
+        <p>Promovendo o equilíbrio entre a mesa farta e o planeta vivo.</p>
+    </footer>
+
+    <script>
+        // Função simples para a barra de pesquisa
+        function buscar() {
+            const termo = document.querySelector('.search-box input').value;
+            if(termo) {
+                alert('Buscando por: ' + termo + '\n(Simulação do sistema de vendas incorporado!)');
+            } else {
+                alert('Por favor, digite algo para buscar.');
+            }
+        }
+
+        // Dados do Quiz
+        const quizDados = [
+            {
+                pergunta: "Qual o principal objetivo do Agro Sustentável?",
+                opcoes: [
+                    "Aumentar o lucro ignorando o solo.",
+                    "Equilibrar alta produção com a preservação ambiental.",
+                    "Parar de usar máquinas no campo.",
+                    "Cultivar apenas um tipo de planta para sempre."
+                ],
+                correta: 1
+            },
+            {
+                pergunta: "Como a rotação de culturas ajuda o meio ambiente?",
+                opcoes: [
+                    "Evita o desgaste nutricional do solo de forma natural.",
+                    "Serve apenas para deixar o campo mais bonito.",
+                    "Aumenta a necessidade de agrotóxicos.",
+                    "Não traz nenhum benefício prático."
+                ],
+                correta: 0
+            }
+        ];
+
+        let perguntaAtual = 0;
+        let score = 0;
+
+        function carregaQuiz() {
+            const elementoPergunta = document.getElementById('question');
+            const elementoOpcoes = document.getElementById('options');
+            
+            // Limpa opções anteriores
+            elementoOpcoes.innerHTML = '';
+            document.getElementById('quiz-result').innerText = '';
+
+            if (perguntaAtual < quizDados.length) {
+                const dadosAtuais = quizDados[perguntaAtual];
+                elementoPergunta.innerText = dadosAtuais.pergunta;
+
+                dadosAtuais.opcoes.forEach((opcao, index) => {
+                    const botao = document.createElement('button');
+                    botao.classList.add('quiz-btn');
+                    botao.innerText = opcao;
+                    botao.onclick = () => verificaResposta(index);
+                    elementoOpcoes.appendChild(botao);
+                });
+            } else {
+                // Fim do quiz
+                elementoPergunta.innerText = "Parabéns! Você concluiu o desafio.";
+                document.getElementById('quiz-result').innerText = `Você acertou ${score} de ${quizDados.length} perguntas!`;
+                document.getElementById('quiz-result').style.color = "#74c69d";
+            }
+        }
+
+        function verificaResposta(indexSelecionado) {
+            const correto = quizDados[perguntaAtual].correta;
+            if (indexSelecionado === correto) {
+                score++;
+                alert("Resposta correta! 🌱");
+            } else {
+                alert("Resposta errada! Vamos aprender mais na próxima.");
+            }
+            perguntaAtual++;
+            carregaQuiz();
+        }
+
+        // Inicializa o quiz ao carregar a página
+        window.onload = carregaQuiz;
+    </script>
+</body>
+</html>
